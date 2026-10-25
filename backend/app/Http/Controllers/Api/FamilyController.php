@@ -13,6 +13,7 @@ use App\Http\Resources\DeathCertificateResource;
 use App\Http\Resources\FamilyResource;
 use App\Models\Child;
 use App\Models\Family;
+use App\Services\ArabicDigits;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -38,8 +39,8 @@ class FamilyController extends Controller
         if ($search !== '') {
             $query->where(function ($builder) use ($search) {
                 $builder->where('mother_name', 'like', "%{$search}%")
-                    ->orWhere('national_id', 'like', "%{$search}%")
-                    ->orWhere('phone', 'like', "%{$search}%")
+                    ->orWhere('national_id', 'like', '%'.ArabicDigits::normalize($search).'%')
+                    ->orWhere('phone', 'like', '%'.ArabicDigits::normalize($search).'%')
                     ->orWhere('guardian_name', 'like', "%{$search}%");
             });
         }

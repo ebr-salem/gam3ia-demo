@@ -2,12 +2,18 @@
 
 namespace App\Http\Requests;
 
+use App\Models\DeathCertificate;
+
 class UpdateDeathCertificateRequest extends DeathCertificateRequest
 {
     protected function certificateId(): ?int
     {
-        $id = $this->route('death_certificate');
+        $route = $this->route('death_certificate');
 
-        return $id === null ? null : (int) $id;
+        if ($route instanceof DeathCertificate) {
+            return $route->id;
+        }
+
+        return is_numeric($route) ? (int) $route : null;
     }
 }

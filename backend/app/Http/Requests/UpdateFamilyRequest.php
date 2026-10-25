@@ -2,12 +2,18 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Family;
+
 class UpdateFamilyRequest extends FamilyRequest
 {
     protected function familyId(): ?int
     {
-        $id = $this->route('family');
+        $route = $this->route('family');
 
-        return $id === null ? null : (int) $id;
+        if ($route instanceof Family) {
+            return $route->id;
+        }
+
+        return is_numeric($route) ? (int) $route : null;
     }
 }

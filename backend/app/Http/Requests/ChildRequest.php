@@ -28,12 +28,14 @@ abstract class ChildRequest extends FormRequest
     {
         $merge = [];
 
-        foreach (['name', 'national_id', 'status_reason'] as $field) {
+        foreach (['name', 'status_reason'] as $field) {
             if (is_string($this->input($field))) {
-                $merge[$field] = $field === 'name'
-                    ? ArabicDigits::toLatin($this->input($field))
-                    : ArabicDigits::normalize($this->input($field));
+                $merge[$field] = ArabicDigits::toLatin($this->input($field));
             }
+        }
+
+        if (is_string($this->input('national_id'))) {
+            $merge['national_id'] = ArabicDigits::normalize($this->input('national_id'));
         }
 
         if ($merge !== []) {

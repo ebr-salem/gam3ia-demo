@@ -2,12 +2,18 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Child;
+
 class UpdateChildRequest extends ChildRequest
 {
     protected function childId(): ?int
     {
-        $id = $this->route('child');
+        $route = $this->route('child');
 
-        return $id === null ? null : (int) $id;
+        if ($route instanceof Child) {
+            return $route->id;
+        }
+
+        return is_numeric($route) ? (int) $route : null;
     }
 }

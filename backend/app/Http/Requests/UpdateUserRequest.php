@@ -2,12 +2,18 @@
 
 namespace App\Http\Requests;
 
+use App\Models\User;
+
 class UpdateUserRequest extends UserRequest
 {
     protected function userId(): ?int
     {
-        $id = $this->route('user');
+        $route = $this->route('user');
 
-        return $id === null ? null : (int) $id;
+        if ($route instanceof User) {
+            return $route->id;
+        }
+
+        return is_numeric($route) ? (int) $route : null;
     }
 }
